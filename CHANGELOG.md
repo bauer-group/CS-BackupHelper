@@ -4,6 +4,13 @@ All notable changes to this project are documented here. This file is maintained
 automatically by [semantic-release](https://github.com/semantic-release/semantic-release)
 on every release to `main`.
 
+## [1.10.10](https://github.com/bauer-group/CS-BackupHelper/compare/v1.10.9...v1.10.10) (2026-12-09)
+
+### 🔧 Maintenance
+
+* **deps:** bump mysql from 26.7 to 26.10 ([d676046](https://github.com/bauer-group/CS-BackupHelper/commit/d6760460bd9a3c1cd7ab2d476e451fcba0af7a3f))
+* **deps:** update base image python-alpine [skip ci] ([37976ab](https://github.com/bauer-group/CS-BackupHelper/commit/37976ab2bff6d6a78f7ce61bc304ae4a87dc6eb5))
+
 ## [1.10.9](https://github.com/bauer-group/CS-BackupHelper/compare/v1.10.8...v1.10.9) (2026-11-10)
 
 ### 🐛 Bug Fixes
