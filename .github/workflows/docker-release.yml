@@ -96,7 +96,8 @@ jobs:
   # scripts/e2e.sh on docker-compose.e2e.yml, one suite per leg so they run in
   # parallel. The engines suite runs against the server images of that file
   # ("compose", Dependabot keeps them current), the oldest lines the fleet runs
-  # ("lts"), the newest releases ("latest") and MariaDB 11.8, so a server the
+  # ("lts", incl. PostgreSQL 16), PostgreSQL 18, the newest releases ("latest")
+  # and MariaDB 11.8, so a server the
   # engine cannot back up blocks the release before a consumer meets it. The
   # feature suites deliver alerts, run two jobs under the daemon, talk TLS to
   # S3 and encrypt; "arm64" builds the image natively (with its pytest gate)
@@ -113,8 +114,13 @@ jobs:
         include:
           - leg: compose
           - leg: lts
+            postgres: 'postgres:16-alpine'
             mariadb: 'mariadb:11.4'
             mysql: 'mysql:8.4'
+          # The image's pg client leads the servers it dumps (19 vs. a fleet
+          # mostly on 18): round-trip the previous major too.
+          - leg: postgres-18
+            postgres: 'postgres:18-alpine'
           - leg: latest
             mariadb: 'mariadb:latest'
             mysql: 'mysql:latest'
@@ -137,6 +143,7 @@ jobs:
       - name: Run the round trips
         env:
           E2E_SUITES: ${{ matrix.suites || 'engines' }}
+          E2E_POSTGRES_IMAGE: ${{ matrix.postgres }}
           E2E_MARIADB_IMAGE: ${{ matrix.mariadb }}
           E2E_MYSQL_IMAGE: ${{ matrix.mysql }}
           E2E_MINIO: ${{ matrix.minio || '1' }}
