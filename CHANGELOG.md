@@ -4,6 +4,12 @@ All notable changes to this project are documented here. This file is maintained
 automatically by [semantic-release](https://github.com/semantic-release/semantic-release)
 on every release to `main`.
 
+## [1.11.0](https://github.com/bauer-group/CS-BackupHelper/compare/v1.10.11...v1.11.0) (2026-12-15)
+
+### 🚀 Features
+
+* **deps:** updated postgres client to 19 ([#26](https://github.com/bauer-group/CS-BackupHelper/issues/26)) ([1336b9d](https://github.com/bauer-group/CS-BackupHelper/commit/1336b9dc6684057c6f73938ec41c18402a194bd3))
+
 ## [1.10.11](https://github.com/bauer-group/CS-BackupHelper/compare/v1.10.10...v1.10.11) (2026-12-13)
 
 ### 🔧 Maintenance
