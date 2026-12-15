@@ -15,7 +15,11 @@
 #  Runtime  : non-root `backup` user (uid/gid 1000), tini as PID 1.
 # =============================================================================
 
-ARG PG_CLIENT_VERSION=18
+# pg_dump/pg_restore 19 dump and restore servers 14-19 (servers before 17
+# take the transaction_timeout-free restore path, see docs/sources.md); CI
+# round-trips 19, 18 and 16. A client older than the server refuses to dump
+# ("server version mismatch"), so this must be >= the newest server served.
+ARG PG_CLIENT_VERSION=19
 
 # ---------------------------------------------------------------------------
 # Stage 1 · builder — resolve + install the package and its deps into /install

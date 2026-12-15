@@ -363,7 +363,7 @@ extra client, `pip install` the plugin package in this same meta-layer — see
 
 ### Pinning the PostgreSQL client major
 
-`PG_CLIENT_VERSION` is a **build-arg of the central image** (default `18`), which
+`PG_CLIENT_VERSION` is a **build-arg of the central image** (default `19`), which
 selects `postgresql${PG_CLIENT_VERSION}-client`. It is baked into the base tag you
 inherit — a bare `ARG` in a meta-layer does not repin the inherited package. To
 run a different major you either:
