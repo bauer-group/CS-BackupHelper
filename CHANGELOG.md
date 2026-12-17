@@ -4,6 +4,12 @@ All notable changes to this project are documented here. This file is maintained
 automatically by [semantic-release](https://github.com/semantic-release/semantic-release)
 on every release to `main`.
 
+## [1.11.1](https://github.com/bauer-group/CS-BackupHelper/compare/v1.11.0...v1.11.1) (2026-12-17)
+
+### 🔧 Maintenance
+
+* **deps:** update base image python-alpine [skip ci] ([361e9e1](https://github.com/bauer-group/CS-BackupHelper/commit/361e9e1c6e17cb5aa416599ae004fe992be0c3dc))
+
 ## [1.11.0](https://github.com/bauer-group/CS-BackupHelper/compare/v1.10.11...v1.11.0) (2026-12-15)
 
 ### 🚀 Features
